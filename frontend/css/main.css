@@ -1,0 +1,22 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    min-height:100vh;
+    color:#111;
+}
+
+button{
+    cursor:pointer;
+}
+
+#app{
+    max-width:430px;
+    margin:auto;
+    padding-bottom:40px;
+}

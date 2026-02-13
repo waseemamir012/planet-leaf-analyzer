@@ -1,0 +1,42 @@
+.upload{
+    padding:20px;
+}
+
+.upload h2{
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+.drop-area{
+    background:#e8f5e9;
+    border:3px dashed #4ade80;
+    padding:45px 20px;
+    text-align:center;
+    border-radius:22px;
+}
+
+.drop-area p{
+    margin-top:15px;
+    font-size:14px;
+    color:#374151;
+}
+
+.camera{
+    background:#22c55e;
+    color:white;
+    margin-top:18px;
+}
+
+.burst{
+    background:#3b82f6;
+    color:white;
+    margin-top:12px;
+}
+
+.upload button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    font-size:16px;
+}
