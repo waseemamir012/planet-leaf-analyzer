@@ -1,47 +1,11 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "backend/server.js",
-      "use": "@vercel/node"
-    },
-    {
-      "src": "frontend/**",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/analyze",
-      "dest": "backend/server.js"
-    },
-    {
-      "src": "/health",
-      "dest": "backend/server.js"
-    },
-    {
-      "src": "/history",
-      "dest": "backend/server.js"
-    },
-    {
-      "src": "/stats",
-      "dest": "backend/server.js"
-    },
-    {
-      "src": "/register",
-      "dest": "backend/server.js"
-    },
-    {
-      "src": "/login",
-      "dest": "backend/server.js"
-    },
-    {
-      "src": "/image/(.*)",
-      "dest": "backend/server.js"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "frontend/$1"
-    }
+  "rewrites": [
+    { "source": "/analyze", "destination": "/api/server" },
+    { "source": "/health", "destination": "/api/server" },
+    { "source": "/history", "destination": "/api/server" },
+    { "source": "/stats", "destination": "/api/server" },
+    { "source": "/register", "destination": "/api/server" },
+    { "source": "/login", "destination": "/api/server" },
+    { "source": "/image/(.*)", "destination": "/api/server" }
   ]
 }
