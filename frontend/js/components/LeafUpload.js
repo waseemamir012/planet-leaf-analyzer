@@ -12,7 +12,7 @@ class LeafUpload extends HTMLElement {
             <label class="plant-opt"><input type="radio" name="plantType" value="mango" checked><div class="opt-card"><span class="icon">🥭</span><span>Mango</span></div></label>
             <label class="plant-opt"><input type="radio" name="plantType" value="rice"><div class="opt-card"><span class="icon">🌾</span><span>Rice</span></div></label>
             <label class="plant-opt"><input type="radio" name="plantType" value="guava"><div class="opt-card"><span class="icon">🍈</span><span>Guava</span></div></label>
-            <label class="plant-opt"><input type="radio" name="plantType" value="citrus"><div class="opt-card"><span class="icon">🍊</span><span>Citrus</span></div></label>
+
             <label class="plant-opt"><input type="radio" name="plantType" value="tomato"><div class="opt-card"><span class="icon">🍅</span><span>Tomato</span></div></label>
         </div>
     </div>

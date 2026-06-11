@@ -4,7 +4,7 @@ async function checkBackendHealth() {
         const data = await response.json();
 
         if (data.status === "ok") {
-            const allModelsLoaded = data.mango_loaded && data.rice_loaded && data.guava_loaded && data.citrus_loaded && data.tomato_loaded;
+            const allModelsLoaded = data.mango_loaded && data.rice_loaded && data.guava_loaded && data.tomato_loaded;
             if (allModelsLoaded) {
                 console.log("All models loaded and ready.");
             } else {

@@ -1,4 +1,3 @@
-// Converted from Colab Rice Disease Classification logic
 const path = require('path');
 const fs = require('fs');
 const ort = require('onnxruntime-node');
@@ -6,6 +5,7 @@ const ort = require('onnxruntime-node');
 class RiceModel {
     constructor() {
         this.modelName = 'tf_efficientnet_b0_ns';
+        // EXACT alphabetical order match
         this.labels = ["Bacterialblight", "Blast", "Brownspot", "Tungro"];
         this.session = null;
     }
@@ -40,22 +40,26 @@ class RiceModel {
             const results = await this.session.run(feeds);
             return results[this.session.outputNames[0]].data;
         } else {
-            // Simulation Logic: Pick a winner class
-            let winnerIdx = 3; // Default: Healthy
-
+            // Simulation Logic
+            const diseaseMap = {
+                'bacterialblight': 'Bacterialblight',
+                'bacterial_blight': 'Bacterialblight',
+                'blast': 'Blast',
+                'brownspot': 'Brownspot',
+                'brown_spot': 'Brownspot',
+                'tungro': 'Tungro'
+            };
+            let winnerIdx = 0; // default
             const name = (filename || "").toLowerCase();
-            const matchedIdx = this.labels.findIndex(label =>
-                name.includes(label.toLowerCase().replace(/\s+/g, '_')) ||
-                name.includes(label.toLowerCase())
-            );
-
-            if (matchedIdx !== -1) {
-                winnerIdx = matchedIdx;
-            } else if (colorStats.hasBrownSpots) {
-                winnerIdx = (name.length % (this.labels.length - 1));
-                if (winnerIdx === 3) winnerIdx = 1; // Avoid Healthy for spots
+            for (const [key, label] of Object.entries(diseaseMap)) {
+                if (name.includes(key)) {
+                    const idx = this.labels.findIndex(l => l === label);
+                    if (idx !== -1) {
+                        winnerIdx = idx;
+                        break;
+                    }
+                }
             }
-
             return this.labels.map((_, i) => (i === winnerIdx ? 5.0 : -2.0));
         }
     }

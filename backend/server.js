@@ -17,7 +17,7 @@ const bcrypt = require('bcryptjs');
 const riceModel = require('./rice_model');
 const guavaModel = require('./guava_model');
 const mangoModel = require('./mango_model');
-const citrusModel = require('./citrus_model');
+
 const tomatoModel = require('./tomato_model');
 const treatments = require('./treatments');
 
@@ -42,7 +42,7 @@ async function initModels() {
     await riceModel.init();
     await guavaModel.init();
     await mangoModel.init();
-    await citrusModel.init();
+
     await tomatoModel.init();
     console.log("Models initialized.");
 }
@@ -58,7 +58,7 @@ app.get('/health', async (req, res) => {
         mango_loaded: mangoModel.session !== null,
         rice_loaded: riceModel.session !== null,
         guava_loaded: guavaModel.session !== null,
-        citrus_loaded: citrusModel.session !== null,
+
         tomato_loaded: tomatoModel.session !== null
     });
 });
@@ -165,7 +165,7 @@ app.post('/analyze', upload.single('image'), async (req, res) => {
     const type = req.query.type || 'mango';
     if (type === 'rice') currentModel = riceModel;
     else if (type === 'guava') currentModel = guavaModel;
-    else if (type === 'citrus') currentModel = citrusModel;
+
     else if (type === 'tomato') currentModel = tomatoModel;
     else currentModel = mangoModel;
 
@@ -178,7 +178,10 @@ app.post('/analyze', upload.single('image'), async (req, res) => {
 
         // Preprocess image using sharp
         const resizedImage = await sharp(buffer)
-            .resize(224, 224, { fit: 'fill' })
+            .resize(224, 224, { 
+                fit: 'fill',
+                kernel: 'lanczos3' 
+            })
             .removeAlpha()
             .raw()
             .toBuffer();
@@ -187,6 +190,7 @@ app.post('/analyze', upload.single('image'), async (req, res) => {
         const float32Array = new Float32Array(3 * 224 * 224);
         let greenPixels = 0;
         let brownPixels = 0;
+        let orangeRustPixels = 0;
 
         for (let i = 0; i < 224 * 224; i++) {
             const r = resizedImage[i * 3];
@@ -196,15 +200,20 @@ app.post('/analyze', upload.single('image'), async (req, res) => {
             // Basic color heuristic
             if (g > r && g > b) greenPixels++;
             if (r > g && r > b && g < 150) brownPixels++;
+            
+            // Orange/Rust detection (Specific rusty orange: High R, Medium G, Low B)
+            if (r > 160 && g > 80 && g < 150 && b < 100 && r > (g + 30)) orangeRustPixels++;
 
+            // ImageNet Normalization
             float32Array[i] = (r / 255 - 0.485) / 0.229;
             float32Array[i + 224 * 224] = (g / 255 - 0.456) / 0.224;
             float32Array[i + 2 * 224 * 224] = (b / 255 - 0.406) / 0.225;
         }
 
         const colorStats = {
-            isMostlyGreen: greenPixels > (224 * 224 * 0.4),
-            hasBrownSpots: brownPixels > (224 * 224 * 0.05)
+            isMostlyGreen: greenPixels > (224 * 224 * 0.3),
+            hasBrownSpots: brownPixels > (224 * 224 * 0.03),
+            hasOrangeRust: orangeRustPixels > (224 * 224 * 0.04) // Increased from 1.5% to 4% for better accuracy
         };
 
         const inputTensor = new ort.Tensor('float32', float32Array, [1, 3, 224, 224]);
@@ -220,15 +229,17 @@ app.post('/analyze', upload.single('image'), async (req, res) => {
         }
 
         // 2. Perform Full Disease Analysis
-        const output = await currentModel.runInference(inputTensor, req.file.originalname, colorStats);
+        const outputRaw = await currentModel.runInference(inputTensor, req.file.originalname, colorStats);
+        const output = Array.from(outputRaw);
 
-        // Apply Softmax manually
-        const expValues = Array.from(output).map(Math.exp);
+        // Apply Softmax with Temperature (T=1.0 for pure model output)
+        const T = 1.0;
+        const expValues = output.map(v => Math.exp(v / T));
         const sumExp = expValues.reduce((a, b) => a + b, 0);
         const probabilities = expValues.map(v => v / sumExp);
 
-        console.log(`[DEBUG] Raw Output: ${Array.from(output)}`);
-        console.log(`[DEBUG] Probabilities: ${probabilities}`);
+        console.log(`[DEBUG] Raw Output: ${output}`);
+        console.log(`[DEBUG] Probabilities: ${probabilities.map(p => p.toFixed(4))}`);
 
         // Map results to labels and include treatment info
         const currentLabels = currentModel.getLabels();

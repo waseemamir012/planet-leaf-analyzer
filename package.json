@@ -1,20 +1,26 @@
 {
-    "name": "planet-leaf-analyzer",
-    "version": "1.0.0",
-    "description": "Plant leaf disease detection project converted to pure JS/HTML/CSS",
-    "main": "backend/server.js",
-    "scripts": {
-        "start": "npm run start --prefix backend",
-        "dev": "npm run start --prefix backend",
-        "install-all": "npm install --prefix backend"
-    },
-    "keywords": [],
-    "author": "",
-    "license": "ISC",
-    "dependencies": {
-        "onnxruntime-web": "^1.24.1"
-    },
-    "devDependencies": {
-        "nodemon": "^3.1.11"
-    }
+  "name": "planet-leaf-analyzer",
+  "version": "1.0.0",
+  "description": "Plant leaf disease detection project converted to pure JS/HTML/CSS",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "npm run start --prefix backend",
+    "dev": "npm run dev --prefix backend",
+    "install-all": "npm install --prefix backend",
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "jsdom"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "onnxruntime-web": "^1.24.1"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1",
+    "nodemon": "^3.1.11"
+  }
 }

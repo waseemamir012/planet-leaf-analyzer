@@ -42,8 +42,7 @@ class CitrusModel {
             const results = await this.session.run(feeds);
             return results[this.session.outputNames[0]].data;
         } else {
-            // Simulation Logic
-            let winnerIdx = 3; // Default: Healthy
+            let winnerIdx = 4; // Default: healthy
 
             const name = (filename || "").toLowerCase();
             const matchedIdx = this.labels.findIndex(label =>

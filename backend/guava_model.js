@@ -1,10 +1,11 @@
-const path = require('path'); // AI Model Restored
+const path = require('path');
 const fs = require('fs');
 const ort = require('onnxruntime-node');
 
 class GuavaModel {
     constructor() {
         this.modelName = 'tf_efficientnet_b3_ns';
+        // 5 Model Classes (alphabetical order)
         this.labels = [
             "Disease Free", "Phytopthora", "Red rust", "Scab", "Styler and Root"
         ];
@@ -27,7 +28,7 @@ class GuavaModel {
 
     async verifySpecies(inputTensor, filename = "", colorStats = {}) {
         if (!this.session) {
-            return colorStats.isMostlyGreen || colorStats.hasBrownSpots;
+            return colorStats.isMostlyGreen || colorStats.hasBrownSpots || colorStats.hasOrangeRust;
         }
         const output = await this.runInference(inputTensor, filename, colorStats);
         const maxRaw = Math.max(...output);
@@ -41,29 +42,22 @@ class GuavaModel {
             const results = await this.session.run(feeds);
             return results[this.session.outputNames[0]].data;
         } else {
-            // Simulation Logic: Pick a winner class
+            // Simulation Logic
             let winnerIdx = 0; // Default: Disease Free
-
-            const name = (filename || "").toLowerCase().replace(/[^a-z0-9]/g, " ");
-            const matchedIdx = this.labels.findIndex(label => {
-                const cleanLabel = label.toLowerCase().replace(/[^a-z0-9]/g, " ");
-                if (name.includes(cleanLabel) || cleanLabel.includes(name)) return true;
-
-                // Synonyms and common misspellings
-                if (label === "Disease Free" && (name.includes("healthy") || name.includes("normal"))) return true;
-                if (label === "Stylar and Root" && name.includes("styler")) return true;
-                if (label === "Red Rust" && name.includes("rust")) return true;
-
-                return false;
-            });
-
-            if (matchedIdx !== -1) {
-                winnerIdx = matchedIdx;
-            } else if (colorStats.hasBrownSpots) {
-                // If spots detected but no filename match, pick one of the diseases (1-4)
-                winnerIdx = (name.length % (this.labels.length - 1)) + 1;
+            const name = (filename || "").toLowerCase();
+            
+            if (name.includes("red_rust") || name.includes("red rust")) {
+                winnerIdx = 2; // Red rust
+            } else if (name.includes("scab")) {
+                winnerIdx = 3; // Scab
+            } else if (name.includes("stylar") || name.includes("styler") || name.includes("root")) {
+                winnerIdx = 4; // Styler and Root
+            } else if (name.includes("phytopthora")) {
+                winnerIdx = 1; // Phytopthora
+            } else if (colorStats.hasOrangeRust) {
+                winnerIdx = 2; // Red rust fallback
             }
-
+            
             return this.labels.map((_, i) => (i === winnerIdx ? 5.0 : -2.0));
         }
     }

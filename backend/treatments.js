@@ -136,48 +136,6 @@ const treatments = {
         ]
     },
 
-    // === CITRUS DISEASES ===
-    "Black spot": {
-        description: "Fungal infection causing dark, sunken spots on leaves.",
-        actions: [
-            "Remove and destroy fallen leaves.",
-            "Apply fungicides during late spring/early summer.",
-            "Improve air circulation."
-        ]
-    },
-    "canker": {
-        description: "Bacterial disease causing raised, corky lesions on leaves.",
-        actions: [
-            "Prune and burn infected shoots.",
-            "Apply copper-based sprays.",
-            "Disinfect tools properly."
-        ]
-    },
-    "greening": {
-        description: "Lethal bacterial disease causing yellowing and dieback.",
-        actions: [
-            "Control Psyllid insect vectors.",
-            "Remove infected trees to prevent spread.",
-            "Use disease-free nursery stock."
-        ]
-    },
-    "Melanose": {
-        description: "Fungal disease causing small, brown, raised spots (sandpaper texture).",
-        actions: [
-            "Prune dead wood from the canopy.",
-            "Apply copper fungicides after bloom.",
-            "Avoid overhead irrigation."
-        ]
-    },
-    "healthy": {
-        description: "Your plant appears to be in great condition!",
-        actions: [
-            "Maintain regular watering and fertilization.",
-            "Monitor weekly for early signs of pests.",
-            "Keep the surrounding area free of weeds."
-        ]
-    },
-
     // === TOMATO DISEASES ===
     "Tomato_Bacterial_spot": {
         description: "Dark, water-soaked spots on leaves that turn brown.",

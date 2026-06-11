@@ -9,11 +9,11 @@ async function test() {
 
     // Test filenames
     const testCases = [
-        { filename: "red_rust_leaf.jpg", expected: "Red Rust" },
-        { filename: "RED RUST.PNG", expected: "Red Rust" },
+        { filename: "red_rust_leaf.jpg", expected: "Red rust" },
+        { filename: "RED RUST.PNG", expected: "Red rust" },
         { filename: "guava_scab_01.jpg", expected: "Scab" },
-        { filename: "stylar_and_root_rot.jpg", expected: "Stylar and Root" },
-        { filename: "styler and root.jpg", expected: "Stylar and Root" }, // Old spelling check
+        { filename: "stylar_and_root_rot.jpg", expected: "Styler and Root" },
+        { filename: "styler and root.jpg", expected: "Styler and Root" }, // Old spelling check
         { filename: "healthy_leaf.jpg", expected: "Disease Free" }
     ];
 

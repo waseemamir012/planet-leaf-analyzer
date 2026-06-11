@@ -107,3 +107,46 @@ function updateLiveResults(results, isSimulation = false) {
         });
     }
 }
+/* Live scan helper for file input */
+async function liveScan(file) {
+  // Validation
+  if (!file || !(file instanceof File)) {
+    return { success: false, error: 'Invalid input' };
+  }
+  // Size limit 5 MB (adjust as needed)
+  const MAX_SIZE = 5 * 1024 * 1024;
+  if (file.size > MAX_SIZE) {
+    return { success: false, error: 'File too large' };
+  }
+  // MIME type check
+  if (!file.type) {
+    return { success: false, error: 'Unsupported file type' };
+  }
+  // Determine plant type safely (fallback to 'mango' if document not available)
+  const plantType = (typeof document !== 'undefined' && document.querySelector('input[name="livePlantType"]:checked')?.value) || 'mango';
+  const formData = new FormData();
+  formData.append('image', file, file.name);
+  try {
+    const response = await fetch(`/analyze?type=${plantType}`, {
+      method: "POST",
+      body: formData
+    });
+    const data = await response.json();
+    if (data.error) {
+      return { success: false, error: data.error };
+    }
+    if (data.results && data.results.length > 0) {
+      return {
+        success: true,
+        prediction: data.results[0].label,
+        metadata: data.metadata || {}
+      };
+    }
+    return { success: false, error: 'No results' };
+  } catch (err) {
+    console.error('Live scan failed:', err);
+    return { success: false, error: err.message };
+  }
+}
+
+module.exports = { liveScan };

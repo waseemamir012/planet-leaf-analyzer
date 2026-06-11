@@ -23,7 +23,7 @@ class LeafLiveScan extends HTMLElement {
             <label class="species-btn"><input type="radio" name="livePlantType" value="mango" checked><div class="btn-content">🥭 Mango</div></label>
             <label class="species-btn"><input type="radio" name="livePlantType" value="rice"><div class="btn-content">🌾 Rice</div></label>
             <label class="species-btn"><input type="radio" name="livePlantType" value="guava"><div class="btn-content">🍈 Guava</div></label>
-            <label class="species-btn"><input type="radio" name="livePlantType" value="citrus"><div class="btn-content">🍊 Citrus</div></label>
+
             <label class="species-btn"><input type="radio" name="livePlantType" value="tomato"><div class="btn-content">🍅 Tomato</div></label>
         </div>
 
