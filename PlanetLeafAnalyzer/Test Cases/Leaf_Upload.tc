@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>Leaf_Upload</name>
+   <tag>GenAI</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>d08e3b78-14c3-4b1f-9aa9-cb95395ba697</testCaseGuid>
+</TestCaseEntity>

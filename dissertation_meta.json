@@ -1,0 +1,12 @@
+{
+  "team_members": ["Waseem Amir", "Ahmed Mohamed", "Sara Khalil"],
+  "supervisor": "Dr. Lina Hassan",
+  "date": "June 2026",
+  "contributions": {
+    "Waseem Amir": "Project coordination, backend development, ML integration.",
+    "Ahmed Mohamed": "Frontend UI/UX design, glassmorphism styling, testing automation.",
+    "Sara Khalil": "Documentation, requirements analysis, deployment scripts."
+  },
+  "code_repo": "https://github.com/waseemamir012/planet-leaf-analyzer",
+  "test_evidence": "See attached screenshots in the Report folder."
+}

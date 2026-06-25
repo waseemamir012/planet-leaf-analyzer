@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project>
+   <description>Planet Leaf Analyzer Automation Project for Katalon Studio</description>
+   <name>PlanetLeafAnalyzer</name>
+   <tag></tag>
+   <UUID>d8e907a9-174d-4df4-8d4e-bf23cbcd4112</UUID>
+   <migratedVersion>5.9.0</migratedVersion>
+   <pageLoadTimeout>0</pageLoadTimeout>
+   <projectFileLocation>D:/planet leaf analyzer/testing/katalon/PlanetLeafAnalyzer.prj</projectFileLocation>
+   <sourceContent>
+      <sourceFolderList>
+         <sourceFolderConfiguration>
+            <url>Include/scripts/groovy</url>
+         </sourceFolderConfiguration>
+      </sourceFolderList>
+      <systemFolderList>
+         <systemFolderConfiguration>
+            <url>Library</url>
+         </systemFolderConfiguration>
+         <systemFolderConfiguration>
+            <url>Include</url>
+         </systemFolderConfiguration>
+      </systemFolderList>
+   </sourceContent>
+   <type>WEBUI</type>
+</Project>

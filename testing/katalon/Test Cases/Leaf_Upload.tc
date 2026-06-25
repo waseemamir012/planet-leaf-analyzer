@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Verify that plant select, image upload, and disease diagnosis workflow operates successfully</description>
+   <name>Leaf_Upload</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>fb8d89e9-7cba-4a0b-9cbf-7c082a88bf0a</testCaseGuid>
+</TestCaseEntity>

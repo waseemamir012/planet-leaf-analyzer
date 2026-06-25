@@ -1,0 +1,431 @@
+{
+    "nav": {
+      "login": "Login",
+      "register": "Join",
+      "logout": "Logout",
+      "home": "Home",
+      "upload": "Upload",
+      "scan": "Live Scan",
+      "profile": "Profile",
+      "chat": "Chat",
+      "backHome": "← Back to Home",
+      "dashboard": "Dashboard"
+    },
+    "chat": {
+      "title": "Plant Doctor",
+      "subtitle": "Botany Assistant",
+      "placeholder": "Ask me anything about plants...",
+      "send": "Send",
+      "welcome": "Hello! I am your Plant Doctor. Ask me anything about plant care, diseases, or prevention tips.",
+      "suggest1": "How to treat Rice Blast?",
+      "suggest2": "Why are my leaves yellowing?",
+      "suggest3": "Guava Scab remedy?"
+    },
+    "login": "Login",
+    "register": "Join",
+    "logout": "Logout",
+    "home": "Home",
+    "upload": "Upload",
+    "scan": "Live Scan",
+    "profile": "Profile",
+    "backHome": "← Back to Home",
+    "dashboard": "Dashboard",
+    "greeting": "Hi, {{username}}",
+  "plants": {
+    "mango": "Mango",
+    "guava": "Guava",
+    "rice": "Rice",
+    "tomato": "Tomato",
+    "citrus": "Citrus"
+  },
+  "diseases": {
+    "mango_blight": "Mango Blight",
+    "guava_mildew": "Guava Powdery Mildew",
+    "rice_blast": "Rice Blast",
+    "tomato_septoria": "Tomato Septoria",
+    "citrus_canker": "Citrus Canker"
+  },
+  "selectLanguage": "Language",
+  "english": "English",
+  "arabic": "Arabic",
+  "home": {
+    "aiPowered": "AI‑Powered Diagnostics",
+    "healYourPlants": "Heal Your <br><span class=\"highlight\">Plants</span> Digitally.",
+    "description": "Advanced neural networks to detect disease in Rice, Guava, and Mango leaves within seconds.",
+    "statAccuracy": "98%",
+    "statAccuracyLabel": "Accuracy",
+    "statVarieties": "3",
+    "statVarietiesLabel": "Plant Varieties",
+    "statLatency": "< 2s",
+    "statLatencyLabel": "Latency",
+    "referenceLibrary": "Reference Library",
+    "analysisHistory": "Analysis History",
+    "liveScanMode": "Live Scan Mode"
+  },
+  "upload": {
+    "selectPlant": "1. Select Plant Type",
+    "title": "Upload Leaf Image",
+    "instruction": "Drag and drop or click to browse",
+    "chooseFile": "Choose File",
+    "previewAlt": "Preview",
+    "fileName": "image.jpg",
+    "startAnalysis": "Start Analysis",
+    "resultsHeader": "Analysis Results",
+    "newAnalysis": "New Analysis"
+  },
+  "liveScan": {
+    "title": "Live Scan",
+    "selectPlant": "Select Plant Type",
+    "scanButton": "Scan Once",
+    "autoScan": "Auto‑Scan",
+    "stopAuto": "Stop Auto",
+    "resultHeader": "Live Analysis",
+    "detection": "Detection",
+    "waiting": "Waiting...",
+    "initializing": "Initializing Camera...",
+    "exit": "← Exit Live Scan",
+    "active": "Live Scan Active",
+    "denied": "Camera Access Denied",
+    "autoScanning": "Auto-Scanning...",
+    "paused": "Paused",
+    "analyzingOnce": "Analyzing once...",
+    "complete": "Analysis Complete",
+    "simulated": "Simulated"
+  },
+  "login": {
+    "welcome": "Welcome Back",
+    "subtitle": "Sign in to continue analyzing your plants.",
+    "emailLabel": "Email Address",
+    "passwordLabel": "Password",
+    "signIn": "Sign In",
+    "forgotPasswordLink": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "theme.toggle": "Toggle Theme"
+  },
+  "forgotPassword": {
+    "title": "Forgot Password",
+    "subtitle": "Enter your email to receive a password reset verification code.",
+    "emailLabel": "Email Address",
+    "submitEmail": "Send Verification Code",
+    "codeLabel": "Verification Code",
+    "newPasswordLabel": "New Password",
+    "confirmPasswordLabel": "Confirm New Password",
+    "submitReset": "Reset Password",
+    "backToLogin": "Back to Login",
+    "verificationSent": "Verification code has been sent to your email (and logged in the server console).",
+    "resetSuccess": "Password has been reset successfully! Redirecting to login...",
+    "passwordsMismatch": "Passwords do not match",
+    "sending": "Sending...",
+    "resetting": "Resetting...",
+    "checkInbox": "A verification code has been sent to your email. Please check your inbox (and spam folder)."
+  },
+  "register": {
+    "welcome": "Join LeafAI",
+    "subtitle": "Start monitoring your plant health today.",
+    "usernameLabel": "Username",
+    "emailLabel": "Email Address",
+    "passwordLabel": "Password",
+    "signUp": "Create Account",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "buttons": {
+    "analyze": "Analyze",
+    "start": "Start Diagnosis",
+    "exportPdf": "Export PDF",
+    "tryAgain": "Try Again"
+  },
+  "messages": {
+    "noDiseaseDetected": "No disease detected",
+    "uploadSuccess": "Upload successful",
+    "uploadError": "Error uploading image",
+    "lowConfidence": "⚠️ <strong>Note:</strong> Confidence is low. Please ensure the leaf is well-lit and centered for a better diagnosis.",
+    "validationFailedDesc": "Our AI detected that this image does not match the selected plant category. Please ensure you have selected the correct plant type and provided a clear leaf image.",
+    "signingIn": "Signing in...",
+    "creatingAccount": "Creating account...",
+    "analyzing": "Analyzing...",
+    "selectImageFirst": "Please select an image first!",
+    "analysisFailed": "Analysis Failed:\n",
+    "cameraError": "Could not access camera. Please check permissions.",
+    "contentMismatch": "This is not {{plant}}",
+    "invalidCredentials": "Invalid credentials",
+    "userExists": "User already exists"
+  },
+  "dashboard": {
+    "title": "LeafAI Dashboard",
+    "systemStatus": "System Status",
+    "stats": "Statistics",
+    "history": "Recent Scans",
+    "systemOk": "✅ System OK",
+    "systemIssue": "⚠️ Issue",
+    "backendError": "❌ Unable to reach backend",
+    "totalSamples": "Total Samples",
+    "plantTypes": "Plant Types",
+    "failedStats": "⚠️ Failed to load stats",
+    "failedHistory": "⚠️ Unable to fetch history"
+  },
+  "labels": {
+    "crop": "Crop",
+    "date": "Date",
+    "confidence": "Confidence",
+    "treatment": "Treatment",
+    "healthReport": "✨ Plant Health Report",
+    "actionPlan": "🚜 Farm Action Plan",
+    "farmReady": "FARM READY",
+    "recommendedActions": "Recommended Actions:",
+    "probabilities": "Probabilities Breakdown",
+    "error": "Error",
+    "validationFailed": "🚨 Validation Failed",
+    "plant": "Plant",
+    "disease": "Disease"
+  },
+  "diagnostics": {
+    "Bacterialblight": {
+      "name": "Bacterial Blight",
+      "description": "Yellowing or wilting of leaf tips and margins. Common in rainy seasons.",
+      "actions": [
+        "Use resistant varieties of rice.",
+        "Avoid excessive Nitrogen fertilizers.",
+        "Maintain clean irrigation and drainage.",
+        "Apply copper-based bactericides if infection is severe."
+      ]
+    },
+    "Blast": {
+      "name": "Rice Blast",
+      "description": "Spindle-shaped lesions with grey centers and brown borders. One of the most destructive rice diseases.",
+      "actions": [
+        "Avoid drought stress; maintain uniform flooding.",
+        "Apply fungicides (e.g., Tricyclazole) at late boot stage.",
+        "Avoid excessive nitrogen application.",
+        "Destroy infected crop residue after harvest."
+      ]
+    },
+    "Brownspot": {
+      "name": "Brown Spot",
+      "description": "Small, oval, dark brown spots on leaves. Often indicates soil nutrient deficiency.",
+      "actions": [
+        "Correct soil nutrient deficiencies (especially Potassium).",
+        "Treat seeds with fungicides before planting.",
+        "Improve water management and soil health."
+      ]
+    },
+    "Tungro": {
+      "name": "Tungro",
+      "description": "Viral disease causing stunting and yellow-orange leaf discoloration. Spread by leafhoppers.",
+      "actions": [
+        "Use resistant varieties.",
+        "Synchronize planting times with neighboring farmers.",
+        "Control green leafhopper vectors using light traps or insecticides.",
+        "Plow under infected stubble immediately after harvest."
+      ]
+    },
+    "Disease Free": {
+      "name": "Disease Free",
+      "description": "The guava leaf is healthy and showing no signs of disease.",
+      "actions": [
+        "Maintain regular preventive care.",
+        "Ensure the plant has adequate water and nutrients.",
+        "Continue monitoring for any changes in leaf color."
+      ]
+    },
+    "Phytopthora": {
+      "name": "Phytopthora",
+      "description": "Fungal disease causing dark, water-soaked spots on leaves.",
+      "actions": [
+        "Improve soil drainage around the plant.",
+        "Apply appropriate fungicides to the leaves.",
+        "Remove and destroy heavily infected leaves."
+      ]
+    },
+    "Red rust": {
+      "name": "Red Rust",
+      "description": "Algal parasite causing orange-brown velvety spots on leaves.",
+      "actions": [
+        "Prune overcrowded branches to improve air circulation.",
+        "Apply copper-based fungicides/algicides.",
+        "Reduce nitrogen fertilizer during active infection."
+      ]
+    },
+    "Scab": {
+      "name": "Scab",
+      "description": "Fungal infection causing dark, corky lesions on the leaf surface.",
+      "actions": [
+        "Apply fungicides early in the growing season.",
+        "Remove fallen leaves to reduce inoculum.",
+        "Choose resistant varieties for new plantings."
+      ]
+    },
+    "Styler and Root": {
+      "name": "Styler and Root Rot",
+      "description": "Serious condition affecting the structural integrity and nutrient absorption of the plant.",
+      "actions": [
+        "Check soil moisture levels; avoid overwatering.",
+        "Apply root-reinforcing nutrients or treatments.",
+        "Consult a local agricultural expert for systemic fungicides."
+      ]
+    },
+    "Anthracnose": {
+      "name": "Anthracnose",
+      "description": "Fungal disease causing dark, sunken lesions on leaves and twigs.",
+      "actions": [
+        "Prune infected leaf-bearing branches and destroy them.",
+        "Apply copper-based fungicides during rainy seasons.",
+        "Improve air circulation around the canopy."
+      ]
+    },
+    "Bacterial Canker": {
+      "name": "Bacterial Canker",
+      "description": "Necrotic spots on leaves, often with yellow halos.",
+      "actions": [
+        "Sterilize pruning tools between uses.",
+        "Avoid overhead irrigation to prevent leaf-to-leaf spread.",
+        "Apply streptomycin or copper sprays regularly."
+      ]
+    },
+    "Cutting Weevil": {
+      "name": "Cutting Weevil",
+      "description": "Insects (beetles) that cut new leaves, leaving only the midrib.",
+      "actions": [
+        "Collect and destroy fallen cut leaves from the ground.",
+        "Apply recommended insecticides during leaf flush growth.",
+        "Maintain orchard cleanliness."
+      ]
+    },
+    "Die Back": {
+      "name": "Die Back",
+      "description": "Drying of leaf-bearing twigs from top downwards.",
+      "actions": [
+        "Prune affected twigs 2-3 inches below the site of infection.",
+        "Seal pruning wounds with Bordeaux paste or fungicide.",
+        "Improve soil drainage and tree health."
+      ]
+    },
+    "Gall Midge": {
+      "name": "Gall Midge",
+      "description": "Pests that cause small, raised swellings (galls) on leaf surfaces.",
+      "actions": [
+        "Prune and burn infested leaves and shoots.",
+        "Apply soil insecticides to kill larvae.",
+        "Encouraging natural predators like spiders and ladybugs."
+      ]
+    },
+    "Powdery Mildew": {
+      "name": "Powdery Mildew",
+      "description": "White powdery fungal growth on leaves and young shoots.",
+      "actions": [
+        "Apply wettable sulfur or systemic fungicides.",
+        "Prune dense canopies to improve sunlight penetration.",
+        "Monitor early in the new leaf growth season."
+      ]
+    },
+    "Sooty Mould": {
+      "name": "Sooty Mould",
+      "description": "Black soot-like fungus growing on leaf surfaces.",
+      "actions": [
+        "Control sap-sucking insects (aphids, mealybugs) on leaves.",
+        "Wash leaves with mild soapy water or starch sprays.",
+        "Apply copper fungicides to prevent further growth."
+      ]
+    },
+    "Tomato_Bacterial_spot": {
+      "name": "Tomato Bacterial Spot",
+      "description": "Dark, water-soaked spots on leaves that turn brown.",
+      "actions": [
+        "Avoid overhead watering.",
+        "Use copper-based bactericides.",
+        "Practice crop rotation."
+      ]
+    },
+    "Tomato_Early_blight": {
+      "name": "Tomato Early Blight",
+      "description": "Concentric rings on older leaves, causing yellowing.",
+      "actions": [
+        "Remove infected lower leaves.",
+        "Apply fungicides regularly.",
+        "Mulch around the base of the plant."
+      ]
+    },
+    "Tomato_Late_blight": {
+      "name": "Tomato Late Blight",
+      "description": "Rapidly spreading greyish-green lesions on leaves.",
+      "actions": [
+        "Apply preventive fungicides.",
+        "Ensure good spacing for airflow.",
+        "Destroy infected plants immediately."
+      ]
+    },
+    "Tomato_Leaf_Mold": {
+      "name": "Tomato Leaf Mold",
+      "description": "Olive-green to yellow spots on the upper leaf surface.",
+      "actions": [
+        "Reduce humidity in greenhouses.",
+        "Apply appropriate fungicides.",
+        "Improve ventilation."
+      ]
+    },
+    "Tomato_Septoria_leaf_spot": {
+      "name": "Tomato Septoria Leaf Spot",
+      "description": "Small, circular spots with dark borders and grey centers.",
+      "actions": [
+        "Keep leaves dry.",
+        "Apply fungicides at first sign.",
+        "Remove crop debris."
+      ]
+    },
+    "Tomato__Target_Spot": {
+      "name": "Tomato Target Spot",
+      "description": "Light brown spots with concentric circles (target-like).",
+      "actions": [
+        "Apply protective fungicides.",
+        "Improve drainage.",
+        "Avoid wounding plants."
+      ]
+    },
+    "Tomato__Tomato_mosaic_virus": {
+      "name": "Tomato Mosaic Virus",
+      "description": "Mottled green and yellow patterns on leaves.",
+      "actions": [
+        "Control aphids and whiteflies.",
+        "Wash hands before handling plants.",
+        "Remove and burn infected plants."
+      ]
+    },
+    "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+      "name": "Tomato Yellow Leaf Curl Virus",
+      "description": "Upward curling and yellowing of leaf margins.",
+      "actions": [
+        "Control whitefly populations.",
+        "Use reflective mulches.",
+        "Plant resistant varieties."
+      ]
+    },
+    "Tomato_Spider_mites_Two_spotted_spider_mite": {
+      "name": "Tomato Two-Spotted Spider Mite",
+      "description": "Stippling, yellowing, and webbing on leaves.",
+      "actions": [
+        "Boost humidity (misting).",
+        "Apply miticides or neem oil.",
+        "Attract predatory mites."
+      ]
+    },
+    "Tomato_healthy": {
+      "name": "Tomato Healthy",
+      "description": "Your plant appears to be in great condition!",
+      "actions": [
+        "Maintain regular watering and fertilization.",
+        "Monitor weekly for early signs of pests.",
+        "Keep the surrounding area free of weeds."
+      ]
+    },
+    "Healthy": {
+      "name": "Healthy",
+      "description": "Your plant appears to be in great condition!",
+      "actions": [
+        "Maintain regular watering and fertilization.",
+        "Monitor weekly for early signs of pests.",
+        "Keep the surrounding area free of weeds."
+      ]
+    }
+  }
+}

@@ -19,6 +19,12 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    resetPasswordCode: {
+        type: String
+    },
+    resetPasswordExpires: {
+        type: Date
+    },
     createdAt: {
         type: Date,
         default: Date.now

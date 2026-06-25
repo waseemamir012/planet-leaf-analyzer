@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Verify that registration fails and triggers HTML5 validations when given invalid/empty input data</description>
+   <name>Signup_Invalid</name>
+   <tag></tag>
+   <comment></comment>
+   <testCaseGuid>e4c7b8e9-81bc-4c0b-b18c-7c082a88bf0a</testCaseGuid>
+</TestCaseEntity>

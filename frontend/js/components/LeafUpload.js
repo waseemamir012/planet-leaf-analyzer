@@ -3,17 +3,16 @@ class LeafUpload extends HTMLElement {
         this.innerHTML = `
 <div class="upload-container fade-in">
     <div class="back-nav">
-        <button onclick="loadHome()" class="glass-btn small">← Back to Home</button>
+        <button onclick="loadHome()" class="glass-btn small" data-i18n="nav.backHome">← Back to Home</button>
     </div>
 
     <div class="config-sec glass">
-        <h3>1. Select Plant Type</h3>
+        <h3 data-i18n="upload.selectPlant">1. Select Plant Type</h3>
         <div class="plant-selector">
-            <label class="plant-opt"><input type="radio" name="plantType" value="mango" checked><div class="opt-card"><span class="icon">🥭</span><span>Mango</span></div></label>
-            <label class="plant-opt"><input type="radio" name="plantType" value="rice"><div class="opt-card"><span class="icon">🌾</span><span>Rice</span></div></label>
-            <label class="plant-opt"><input type="radio" name="plantType" value="guava"><div class="opt-card"><span class="icon">🍈</span><span>Guava</span></div></label>
-
-            <label class="plant-opt"><input type="radio" name="plantType" value="tomato"><div class="opt-card"><span class="icon">🍅</span><span>Tomato</span></div></label>
+            <label class="plant-opt"><input type="radio" name="plantType" value="mango" checked><div class="opt-card"><span class="icon">🥭</span><span data-i18n="plants.mango">Mango</span></div></label>
+            <label class="plant-opt"><input type="radio" name="plantType" value="rice"><div class="opt-card"><span class="icon">🌾</span><span data-i18n="plants.rice">Rice</span></div></label>
+            <label class="plant-opt"><input type="radio" name="plantType" value="guava"><div class="opt-card"><span class="icon">🍈</span><span data-i18n="plants.guava">Guava</span></div></label>
+            <label class="plant-opt"><input type="radio" name="plantType" value="tomato"><div class="opt-card"><span class="icon">🍅</span><span data-i18n="plants.tomato">Tomato</span></div></label>
         </div>
     </div>
 
@@ -22,10 +21,10 @@ class LeafUpload extends HTMLElement {
             <div class="upload-icon">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" /></svg>
             </div>
-            <h3>Upload Leaf Image</h3>
-            <p>Drag and drop or click to browse</p>
+            <h3 data-i18n="upload.title">Upload Leaf Image</h3>
+            <p data-i18n="upload.instruction">Drag and drop or click to browse</p>
             <input type="file" id="fileInput" hidden>
-            <button class="primary" onclick="document.getElementById('fileInput').click()">Choose File</button>
+            <button class="primary" onclick="document.getElementById('fileInput').click()" data-i18n="upload.chooseFile">Choose File</button>
         </div>
     </div>
 
@@ -33,17 +32,17 @@ class LeafUpload extends HTMLElement {
         <img id="imagePreview" src="" alt="Preview">
         <div class="preview-info">
             <p id="fileName">image.jpg</p>
-            <button class="primary" onclick="analyzeImages()">Start Analysis</button>
+            <button class="primary" onclick="analyzeImages()" data-i18n="upload.startAnalysis">Start Analysis</button>
         </div>
     </div>
 
     <div id="resultsSec" class="results-sec glass hidden">
         <div class="results-header">
-            <h3>Analysis Results</h3>
+            <h3 data-i18n="upload.resultsHeader">Analysis Results</h3>
             <span class="status-badge" id="highestResult">-</span>
         </div>
         <div class="confidence-list" id="confidenceList"></div>
-        <button class="secondary full-width" onclick="location.reload()">New Analysis</button>
+        <button class="secondary full-width" onclick="location.reload()" data-i18n="upload.newAnalysis">New Analysis</button>
     </div>
 </div>
 

@@ -11,11 +11,11 @@ async function initLiveScan() {
             video: { facingMode: 'environment' }
         });
         video.srcObject = stream;
-        status.textContent = "Live Scan Active";
+        status.textContent = i18n.t("liveScan.active") || "Live Scan Active";
     } catch (err) {
         console.error("Camera error:", err);
-        status.textContent = "Camera Access Denied";
-        alert("Could not access camera. Please check permissions.");
+        status.textContent = i18n.t("liveScan.denied") || "Camera Access Denied";
+        alert(i18n.t("messages.cameraError") || "Could not access camera. Please check permissions.");
     }
 }
 
@@ -24,20 +24,20 @@ function startAnalysisLoop() {
     analysisInterval = setInterval(async () => {
         if (!isPaused) await captureAndAnalyze();
     }, 2000);
-    document.getElementById('liveStatus').textContent = "Auto-Scanning...";
+    document.getElementById('liveStatus').textContent = i18n.t("liveScan.autoScanning") || "Auto-Scanning...";
 }
 
 function stopAnalysisLoop() {
     if (analysisInterval) clearInterval(analysisInterval);
     analysisInterval = null;
-    document.getElementById('liveStatus').textContent = "Paused";
+    document.getElementById('liveStatus').textContent = i18n.t("liveScan.paused") || "Paused";
 }
 
 async function runSingleAnalysis() {
     const status = document.getElementById('liveStatus');
-    status.textContent = "Analyzing once...";
+    status.textContent = i18n.t("liveScan.analyzingOnce") || "Analyzing once...";
     await captureAndAnalyze();
-    status.textContent = "Analysis Complete";
+    status.textContent = i18n.t("liveScan.complete") || "Analysis Complete";
 }
 
 function stopAndHome() {
@@ -87,16 +87,25 @@ function updateLiveResults(results, isSimulation = false) {
     const liveBars = document.getElementById('liveConfBars');
 
     if (results && results.length > 0) {
-        liveValue.innerHTML = results[0].label + (isSimulation ? ' <small style="font-size:0.6rem; opacity:0.6;">(Simulated)</small>' : '');
+        const top = results[0];
+        const topDiag = i18n.t(`diagnostics.${top.label}`) || i18n.t(`diagnostics.${top.label.replace(/\s+/g, '')}`);
+        const topLabelLocalized = (topDiag && typeof topDiag === 'object' && topDiag.name) ? topDiag.name : top.label;
+
+        const simulatedText = i18n.t("liveScan.simulated") || "Simulated";
+        liveValue.innerHTML = topLabelLocalized + (isSimulation ? ` <small style="font-size:0.6rem; opacity:0.6;">(${simulatedText})</small>` : '');
 
         liveBars.innerHTML = "";
         results.slice(0, 3).forEach(res => {
             const pct = (res.confidence * 100).toFixed(0);
+            
+            const resDiag = i18n.t(`diagnostics.${res.label}`) || i18n.t(`diagnostics.${res.label.replace(/\s+/g, '')}`);
+            const resLabelLocalized = (resDiag && typeof resDiag === 'object' && resDiag.name) ? resDiag.name : res.label;
+
             const bar = document.createElement('div');
             bar.style.marginBottom = "8px";
             bar.innerHTML = `
                 <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); padding-bottom:2px;">
-                    <span>${res.label}</span>
+                    <span>${resLabelLocalized}</span>
                     <span>${pct}%</span>
                 </div>
                 <div class="conf-bar-bg" style="height:4px;">
@@ -107,6 +116,7 @@ function updateLiveResults(results, isSimulation = false) {
         });
     }
 }
+
 /* Live scan helper for file input */
 async function liveScan(file) {
   // Validation
@@ -149,4 +159,6 @@ async function liveScan(file) {
   }
 }
 
-module.exports = { liveScan };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { liveScan };
+}

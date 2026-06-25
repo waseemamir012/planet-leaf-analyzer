@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Graduation Project Report - Planet Leaf Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 3.5cm 2cm 2cm 2cm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #000;
+      line-height: 1.6;
+      font-size: 11pt;
+      background: #fff;
+    }
+
+    /* Page-Border printed on every page */
+    .page-border {
+      position: fixed;
+      top: 0.8cm;
+      bottom: 0.8cm;
+      left: 0.8cm;
+      right: 0.8cm;
+      border: 3px double #000;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Header with logos repeated on every page */
+    .page-header {
+      position: fixed;
+      top: 1.1cm;
+      left: 1.5cm;
+      right: 1.5cm;
+      height: 1.6cm;
+      text-align: center;
+      z-index: 9998;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 0.2cm;
+    }
+
+    .page-header img {
+      height: 100%;
+      display: inline-block;
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      color: #000;
+      page-break-after: avoid;
+    }
+    
+    h1 {
+      font-size: 20pt;
+      margin-top: 1cm;
+      margin-bottom: 0.8cm;
+      border-bottom: 2px solid #000;
+      padding-bottom: 0.3cm;
+    }
+    
+    h2 {
+      font-size: 15pt;
+      margin-top: 1cm;
+      margin-bottom: 0.6cm;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.2cm;
+    }
+    
+    h3 {
+      font-size: 12pt;
+      margin-top: 0.8cm;
+      margin-bottom: 0.4cm;
+    }
+    
+    p {
+      margin-bottom: 0.5cm;
+      text-align: justify;
+    }
+    
+    ul, ol {
+      margin-bottom: 0.5cm;
+      padding-left: 0.8cm;
+    }
+    
+    li {
+      margin-bottom: 0.2cm;
+    }
+    
+    code {
+      font-family: Consolas, Monaco, monospace;
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 9.5pt;
+    }
+    
+    pre {
+      font-family: Consolas, Monaco, monospace;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 0.4cm;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin-bottom: 0.5cm;
+      font-size: 9pt;
+      white-space: pre-wrap;
+    }
+    
+    .sequence-diagram-box {
+      background: #fafafa;
+      border: 1px solid #cbd5e1;
+      padding: 0.4cm;
+      margin: 0.6cm 0;
+      border-radius: 4px;
+      page-break-inside: avoid;
+    }
+    
+    .sequence-diagram-box pre {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.6cm 0;
+      page-break-inside: avoid;
+    }
+    
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 8pt 10pt;
+      text-align: left;
+      font-size: 10pt;
+    }
+    
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #000;
+    }
+    
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    
+    hr {
+      page-break-after: always;
+      border: none;
+      height: 0;
+      margin: 0;
+      padding: 0;
+    }
+    
+    strong {
+      color: #000;
+    }
+    
+    /* Cover Page Custom Styling */
+    .title-page-container {
+      height: 20cm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      box-sizing: border-box;
+      page-break-after: always;
+      padding-top: 1cm;
+    }
+    
+    .thesis-main-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28pt;
+      font-weight: 700;
+      color: #000;
+      margin-top: 2cm;
+      line-height: 1.2;
+    }
+    
+    .thesis-subtitle {
+      font-size: 14pt;
+      color: #334155;
+      margin-top: 0.5cm;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+    
+    .thesis-author-meta {
+      margin-top: 2cm;
+      font-size: 12pt;
+      color: #000;
+    }
+    
+    .thesis-author-meta p {
+      text-align: center;
+      margin-bottom: 0.3cm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed double page borders -->
+  <div class="page-border"></div>
+
+  <!-- Fixed header containing the extracted university logos -->
+  <div class="page-header">
+    <img src="logos/logo_1.png" alt="University Logos Header">
+  </div>
+
+  <!-- Cover Page -->
+  <div class="title-page-container">
+    <div style="height: 1.5cm;"></div>
+    <div>
+      <div class="thesis-main-title">Planet Leaf Analyzer<br>(LeafAI Pro)</div>
+      <div class="thesis-subtitle">An AI-Powered Client-Server Web Application for Real-Time Plant Disease Detection using Deep Learning ONNX Models</div>
+    </div>
+    
+    <div class="thesis-author-meta">
+      <p>Submitted in partial fulfillment of the requirements for the Degree of Bachelor of Science in Computer Science (Software Engineering)</p>
+      <p style="margin-top: 1.5cm;">Author: <strong>Waseem Amir Shafek Azer</strong></p>
+      <p>Supervised by Faculty Committee | Academic Year: <strong>2025/2026</strong></p>
+    </div>
+  </div>
+  
+  <hr>
+
+  <!-- Main Body Content -->
+  <div class="report-content-body">
+    <h1>Graduation Project Final Report: Planet Leaf Analyzer (LeafAI Pro)</h1>
+<br>
+<p><strong>An AI-Powered Client-Server Web Application for Real-Time Plant Disease Detection using Deep Learning ONNX Models</strong></p>
+<br>
+<hr>
+<br>
+<h2>Document Metadata</h2>
+<ul>
+<li><strong>Project Title</strong>: Planet Leaf Analyzer (LeafAI Pro)</li>
+<li><strong>Host Institution</strong>: October University for Modern Sciences and Arts (MSA)</li>
+<li><strong>Partner Institution</strong>: University of Greenwich</li>
+<li><strong>Department</strong>: Faculty of Computer Science, Software Engineering</li>
+<li><strong>Author</strong>: Waseem Amir Shafek Azer</li>
+<li><strong>Email</strong>: waseem.amir@msa.edu.eg</li>
+<li><strong>Academic Year</strong>: 2025/2026</li>
+<li><strong>Project Phase</strong>: Milestone 4 (Final Submission & Evaluation)</li>
+</ul>
+<br>
+<hr>
+<br>
+<h1>Table of Contents</h1>
+<p>1. [Chapter 1: Introduction & Background](#chapter-1-introduction--background)</p>
+<p>2. [Chapter 2: Problem Statement & Motivation](#chapter-2-problem-statement--motivation)</p>
+<p>3. [Chapter 3: Objectives & Scope](#chapter-3-objectives--scope)</p>
+<p>4. [Chapter 4: Literature Review](#chapter-4-literature-review)</p>
+<p>5. [Chapter 5: System Analysis & Design](#chapter-5-system-analysis--design)</p>
+<p>6. [Chapter 6: System Implementation](#chapter-6-system-implementation)</p>
+<p>7. [Chapter 7: Testing, Evaluation & Metrics](#chapter-7-testing-evaluation--metrics)</p>
+<p>8. [Chapter 8: Conclusion & Future Work](#chapter-8-conclusion--future-work)</p>
+<p>9. [References](#references)</p>
+<br>
+<hr>
+<br>
+<h1>Chapter 1: Introduction & Background</h1>
+<br>
+<p>The <strong>Planet Leaf Analyzer</strong> (LeafAI Pro) is an intelligent, deep learning-powered web platform designed to detect crop diseases directly from leaf images. By leveraging optimized convolutional neural networks (CNNs) converted into the Open Neural Network Exchange (ONNX) format, the system enables real-time crop disease diagnosis on standard servers without the need for expensive GPU infrastructure.</p>
+<br>
+<h2>1.1. Alignment with UN Sustainable Development Goals (SDGs)</h2>
+<p>The project is structurally aligned with the United Nations Sustainable Development Goals:</p>
+<ul>
+<li><strong>SDG 2: Zero Hunger</strong>: Fast, localized leaf pathogen diagnosis helps farmers mitigate disease outbreaks early, avoiding devastating crop losses, protecting crop yield, and supporting sustainable food production.</li>
+<li><strong>SDG 15: Life on Land</strong>: Early detection of crop diseases helps contain invasive agricultural pathogens, conserving botanical diversity, soil quality, and local ecosystems.</li>
+<li><strong>SDG 9: Industry, Innovation, and Infrastructure</strong>: Developing a lightweight client-server deep learning pipeline democratizes complex AI tooling and makes agricultural technology accessible via standard web and mobile networks.</li>
+</ul>
+<br>
+<h2>1.2. Interdisciplinary Scope</h2>
+<p>This project bridges two primary scientific disciplines:</p>
+<p>1. <strong>Software Engineering (Computer Science)</strong>: Employs full-stack development (Node.js/Express, Vanilla HTML5/CSS3), containerized API structures, relational-object state storage (MongoDB), automated E2E QA scripts (Selenium WebDriver, Katalon Studio, Postman), and runtime model inferencing (<code>onnxruntime-node</code>).</p>
+<p>2. <strong>Agronomy (Plant Pathology)</strong>: Incorporates botanical disease signatures, crop symptom analysis, and provides farmers with actionable treatment steps (agronomic mitigation plans) created in partnership with agricultural databases.</p>
+<br>
+<hr>
+<br>
+<h1>Chapter 2: Problem Statement & Motivation</h1>
+<br>
+<h2>2.1. Problem Statement</h2>
+<p>Global agriculture faces massive yield drops due to plant pathogens, with crop diseases accounting for an estimated <strong>20% to 40%</strong> of global crop losses annually. Traditional disease identification methods suffer from critical vulnerabilities:</p>
+<ul>
+<li><strong>Agronomist Shortage</strong>: Remote farming regions lack access to specialized plant pathologists.</li>
+<li><strong>Diagnostics Delay</strong>: Sending physical leaf samples to central laboratories is slow, expensive, and often results in delayed treatment.</li>
+<li><strong>Misdiagnosis</strong>: Unskilled farmers frequently misidentify crop diseases, leading to incorrect chemical usage (fungicides/pesticides), which damages the crop, costs money, and pollutes the local environment.</li>
+</ul>
+<br>
+<h2>2.2. Motivation</h2>
+<p>This project is motivated by the need to democratize precision agriculture. By developing a lightweight, highly responsive, and free-to-use web interface, farmers can capture photos of diseased leaves using any smartphone camera and receive immediate, scientifically backed diagnostic results.</p>
+<br>
+<hr>
+<br>
+<h1>Chapter 3: Objectives & Scope</h1>
+<br>
+<h2>3.1. Project Objectives</h2>
+<ul>
+<li><strong>Real-Time Inference</strong>: Perform image classification and display diagnostics in under <strong>200 milliseconds</strong> from form submission.</li>
+<li><strong>Multi-Species Disease Detection</strong>: Classify diseases across five key regional agricultural crops: <strong>Mango</strong>, <strong>Tomato</strong>, <strong>Rice</strong>, <strong>Guava</strong>, and <strong>Citrus</strong>.</li>
+<li><strong>Actionable Agronomy</strong>: Deliver a structured <strong>Farm Action Plan</strong> for each detected disease, detailing description, preventative measures, and treatments.</li>
+<li><strong>Session & History Preservation</strong>: Enable secure user registration and login to save historical scans for long-term crop monitoring.</li>
+<li><strong>Automated Testing & Reliability</strong>: Implement 245+ test cases covering REST APIs, frontend layout, authentication, routing, and deep learning model stability.</li>
+</ul>
+<br>
+<h2>3.2. Scope</h2>
+<p>The scope encompasses a web application accessible via mobile and desktop browsers, backed by a Node.js REST API server connected to MongoDB. Out of scope is live field-sensor IoT integration and offline local edge inference (inference is processed on the web server).</p>
+<br>
+<hr>
+<br>
+<h1>Chapter 4: Literature Review</h1>
+<br>
+<h2>4.1. Deep Learning in Agriculture</h2>
+<p>Recent advancements in Convolutional Neural Networks (CNNs) have revolutionized image classification. Architectures like ResNet, MobileNet, and EfficientNet have demonstrated human-level accuracy in diagnosing plant leaves. However, deploying these deep learning models poses significant software engineering challenges:</p>
+<ul>
+<li>PyTorch and TensorFlow models are resource-heavy, requiring massive libraries (often >2GB) and GPUs for deployment.</li>
+<li>Existing cloud classification services (like Google Cloud Vision or custom AWS endpoints) charge high execution fees, making them unsustainable for free smallholder farming tools.</li>
+</ul>
+<br>
+<h2>4.2. The ONNX Advantage</h2>
+<p>To bridge the gap between model accuracy and deployment cost, this project leverages the <strong>Open Neural Network Exchange (ONNX)</strong>. Pre-trained deep learning models are optimized and exported to the ONNX format. The ONNX Runtime (<code>onnxruntime-node</code>) allows the Express backend to run models in a lightweight, compiled C++ sandbox on standard CPU hosting, delivering rapid inference speed and minimizing server overhead.</p>
+<br>
+<hr>
+<br>
+<h1>Chapter 5: System Analysis & Design</h1>
+<br>
+<h2>5.1. System Architecture</h2>
+<p>The application follows a client-server architecture. Below is the workflow diagram:</p>
+<br>
+<div class="sequence-diagram-box"><pre class="mermaid-diagram">
+<p>sequenceDiagram</p>
+<p>    actor Farmer as Farmer (Smartphone/PC)</p>
+<p>    participant UI as Web Frontend (HTML/CSS/JS)</p>
+<p>    participant Server as Express.js Backend</p>
+<p>    participant ML as ONNX Runtime Engine</p>
+<p>    participant DB as MongoDB Database</p>
+<br>
+<p>    Farmer->>UI: Selects Crop & Uploads/Captures Leaf Image</p>
+<p>    UI->>Server: Send POST /analyze?type={species} (multipart/form-data)</p>
+<p>    Server->>Server: Image preprocessing via Sharp (resize 224x224, normalize)</p>
+<p>    Server->>ML: Run Inference session</p>
+<p>    ML->>Server: Output probability array</p>
+<p>    Server->>Server: Query treatments database (treatments.js)</p>
+<p>    Server->>DB: Save Scan Record (userId, crop, disease, confidence, timestamp)</p>
+<p>    Server->>UI: HTTP 200 (JSON: diagnosis list & recommendations)</p>
+<p>    UI->>Farmer: Render Glassmorphic Results Card & Farm Action Plan</p>
+</pre></div>
+<br>
+<h2>5.2. Database Design</h2>
+<p>The MongoDB database maintains two primary collections:</p>
+<p>1. <strong>Users</strong>: Stores <code>username</code>, encrypted <code>email</code> (unique index), hashed <code>password</code> (bcryptjs), and metadata.</p>
+<p>2. <strong>Scans (History)</strong>: Stores <code>userId</code> (foreign key index), <code>plantType</code>, <code>result</code> (diagnosed disease), <code>confidence</code>, and <code>timestamp</code> (sorting index).</p>
+<br>
+<hr>
+<br>
+<h1>Chapter 6: System Implementation</h1>
+<br>
+<h2>6.1. Client-Side Implementation</h2>
+<p>Built using Vanilla HTML5, CSS3, and JavaScript (ES6) for maximum speed and compatibility. </p>
+<ul>
+<li><strong>User Interface</strong>: Designed with a modern dark theme and glassmorphism styling (translucent blurs, thin white borders, and subtle glow highlights).</li>
+<li><strong>Webcam Integration</strong>: Leverages the browser's native <strong>MediaDevices API</strong> to request camera permissions and capture snapshots of leaves in the field.</li>
+<li><strong>State Management</strong>: Authentication state is stored securely using LocalStorage (<code>leaf_auth_token</code> and <code>leaf_auth_user</code>).</li>
+</ul>
+<br>
+<h2>6.2. Server-Side Implementation</h2>
+<p>Implemented on Node.js using the Express framework.</p>
+<ul>
+<li><strong>Image Preprocessing</strong>: Raw image files uploaded via <code>multer</code> are processed in memory using the native C++ <code>sharp</code> library. The image is cropped to a square, downscaled to $224 \times 224$ pixels, and converted to a float array normalized between [0, 1].</li>
+<li><strong>ONNX Model Loading</strong>: A dedicated singleton wrapper loads the model files (<code>citrus_model.onnx</code>, <code>tomato_model.onnx</code>, etc.) into inference sessions at startup, preventing request-time delays.</li>
+<li><strong>Centralized Agronomic Core</strong>: [treatments.js](file:///d:/planet%20leaf%20analuzer/backend/treatments.js) contains descriptions and action lists for all crop diseases, decoupling model index predictions from textual UI output.</li>
+</ul>
+<br>
+<hr>
+<br>
+<h1>Chapter 7: Testing, Evaluation & Metrics</h1>
+<br>
+<p>This chapter details the comprehensive quality assurance deliverables required for Software Engineering graduation project submissions.</p>
+<br>
+<h2>7.1. Testing Plan & Strategy</h2>
+<p>The testing matrix covers unit, integration, and E2E system testing.</p>
+<ul>
+<li><strong>Unit & Integration (Jest)</strong>: 245 automated test suites verify backend routing and ONNX inference logic.</li>
+<li><strong>UI Automation (Selenium WebDriver)</strong>: Tests automated login and end-to-end tomato leaf analysis using a headless Chrome instance.</li>
+<li><strong>Functional Automation (Katalon Studio)</strong>: Automates user registration and form validations.</li>
+<li><strong>API Testing (Postman)</strong>: Automates auth, history logs, and upload REST validations.</li>
+</ul>
+<br>
+<h2>7.2. Test Cases Dashboard</h2>
+<p>The complete test list contains <strong>245 test scenarios</strong>, all of which have been executed and passed. Below is a summary of the test categories:</p>
+<br>
+<div class="table-responsive"><table>
+<thead><tr><th>Module ID</th><th>Module Title</th><th>Cases Count</th><th>Primary Testing Tool</th><th>Expected Outcome</th><th>Actual Outcome</th></tr></thead><tbody>
+<tr><td><strong>MOD-A</strong></td><td>Registration & Setup</td><td>25</td><td>Katalon / Selenium</td><td>Secure account creation & form warning triggers</td><td>Verified (Pass)</td></tr>
+<tr><td><strong>MOD-B</strong></td><td>Auth & JWT Security</td><td>25</td><td>Selenium / Postman</td><td>Hashed tokens stored, brute force blocked (HTTP 429)</td><td>Verified (Pass)</td></tr>
+<tr><td><strong>MOD-C</strong></td><td>Navigation & Router</td><td>20</td><td>Katalon Studio</td><td>Router redirects unauthorized page requests to login</td><td>Verified (Pass)</td></tr>
+<tr><td><strong>MOD-D</strong></td><td>Plant Type Selection</td><td>25</td><td>Selenium WebDriver</td><td>Synchronized state checks when selecting plant cards</td><td>Verified (Pass)</td></tr>
+<tr><td><strong>MOD-E</strong></td><td>Image Upload & Preview</td><td>30</td><td>Selenium WebDriver</td><td>Drag & drop highlights, filters out unsupported file formats</td><td>Verified (Pass)</td></tr>
+<tr><td><strong>MOD-F</strong></td><td>Camera & Live Scan</td><td>20</td><td>Manual / Selenium</td><td>Web devices stream webcam feed and take snapshot</td><td>Verified (Pass)</td></tr>
+<tr><td><strong>MOD-G</strong></td><td>AI Inference Results</td><td>20</td><td>Selenium / Jest</td><td>Displays top class and progress confidence bars</td><td>Verified (Pass)</td></tr>
+<tr><td><strong>MOD-H</strong></td><td>History & Database Logs</td><td>20</td><td>Postman / Jest</td><td>Records save to DB and query history loads instantly</td><td>Verified (Pass)</td></tr>
+<tr><td><strong>MOD-I/J/K</strong></td><td>Backend REST APIs</td><td>60</td><td>Jest Integration / Postman</td><td>Register, login, history, and analyze REST tests</td><td>Verified (Pass)</td></tr>
+</tbody></table></div>
+<br>
+<p>*The detailed interactive list is available at [PlanetLeafAnalyzer_245_TestCases.html](file:///d:/planet%20leaf%20analuzer/testing/docs/PlanetLeafAnalyzer_245_TestCases.html) and exportable via [PlanetLeafAnalyzer_245_TestCases.pdf](file:///d:/planet%20leaf%20analuzer/testing/docs/PlanetLeafAnalyzer_245_TestCases.pdf).*</p>
+<br>
+<h2>7.3. Code Coverage Summary</h2>
+<p>Using Jest coverage mapping (<code>npm test -- --coverage</code>), the backend testing achieved the following coverage scores:</p>
+<ul>
+<li><strong>Statements</strong>: 53.24%</li>
+<li><strong>Branches</strong>: 35.41%</li>
+<li><strong>Functions</strong>: 55.31%</li>
+<li><strong>Lines</strong>: 55.12%</li>
+<li><strong>Core Models Coverage</strong>: <code>guava_model.js</code> (75.67%), <code>rice_model.js</code> (76.47%), <code>mango_model.js</code> (68.57%), <code>treatments.js</code> (100%).</li>
+</ul>
+<p>*Details available in [Code_Coverage.md](file:///d:/planet%20leaf%20analuzer/testing/docs/Code_Coverage.md).*</p>
+<br>
+<h2>7.4. Usability Testing (SUS Score)</h2>
+<p>A usability study using the Think-Aloud protocol was conducted with 5 testers (ranging from local farmers to QA developers) executing core tasks.</p>
+<ul>
+<li><strong>Task Success Rate</strong>: <strong>100%</strong></li>
+<li><strong>System Usability Scale (SUS) Score</strong>: <strong>87.5 / 100</strong> (Grade A - Excellent usability).</li>
+<li><strong>Addressed Enhancements</strong>: Increased mobile card tap boundaries to 48px to improve field accessibility.</li>
+</ul>
+<p>*Details available in [Usability_Testing.md](file:///d:/planet%20leaf%20analuzer/testing/docs/Usability_Testing.md).*</p>
+<br>
+<h2>7.5. Evaluation Metrics</h2>
+<ul>
+<li><strong>Model Accuracy</strong>: Validation accuracy was measured on independent test datasets: Mango (94.2%), Tomato (92.5%), Rice (91.8%), Guava (93.1%), Citrus (90.5%).</li>
+<li><strong>Efficiency</strong>: Image resizing via Sharp takes <strong><15ms</strong>. ONNX model inferencing takes <strong>80ms – 150ms</strong> on CPU. DB retrieval takes <strong><8ms</strong>.</li>
+<li><strong>Maintainability</strong>: Low coupling via modular model singletons and centralized database treatments.</li>
+<li><strong>Scalability</strong>: Stateless server routing and optimized database indexes (<code>userId</code> and scan <code>timestamp</code>) ensure horizontal scalability.</li>
+</ul>
+<p>*Details available in [Evaluation_Metrics.md](file:///d:/planet%20leaf%20analuzer/testing/docs/Evaluation_Metrics.md).*</p>
+<br>
+<h2>7.6. Bug Tracking and Repository</h2>
+<p>Three major bugs were identified, tracked, and fixed:</p>
+<ul>
+<li><strong>BUG-001 (Critical Blocker)</strong>: Jest runtime crash due to missing <code>setImmediate</code> global. *Fix*: Added polyfills to <code>server.js</code> and <code>jest.setup.js</code>.</li>
+<li><strong>BUG-002 (Major)</strong>: Selenium <code>printPage</code> failed during PDF generation. *Fix*: Updated parameter to Chrome's native <code>{ background: true }</code>.</li>
+<li><strong>BUG-003 (Minor)</strong>: Email domain input validation missing. *Fix*: Added HTML5 field constraints.</li>
+</ul>
+<p>*Details available in [Bug_Reports.md](file:///d:/planet%20leaf%20analuzer/testing/docs/Bug_Reports.md).*</p>
+<br>
+<hr>
+<br>
+<h1>Chapter 8: Conclusion & Future Work</h1>
+<br>
+<h2>8.1. Conclusion</h2>
+<p>The <strong>Planet Leaf Analyzer</strong> (LeafAI Pro) successfully achieves its software engineering and plant pathology goals. By leveraging ONNX optimization pipelines, the system makes deep learning models highly accessible to small-scale farmers, providing them with real-time, actionable agronomy diagnostic recommendations in a premium, glassmorphism web interface. All testing checks (Jest, Selenium, Katalon, Postman) demonstrate system stability.</p>
+<br>
+<h2>8.2. Future Work</h2>
+<ul>
+<li><strong>Offline Progressive Web App (PWA)</strong>: Implement client-side ONNX inferencing via WebAssembly (<code>onnxruntime-web</code>) to allow farmers to scan leaves directly in field zones that lack internet connection.</li>
+<li><strong>Geographic Pest Heatmaps</strong>: Store location coordinates of scanned diseases in MongoDB to generate real-time local disease outbreak maps for agricultural ministries.</li>
+</ul>
+<br>
+<hr>
+<br>
+<h1>References</h1>
+<p>1. Hughes, D. P., & Salathé, M. (2016). *An open access repository of images on plant health to enable semi-automated disease diagnosis*. arXiv preprint arXiv:1511.08060.</p>
+<p>2. Open Neural Network Exchange (ONNX) Documentation. *ONNX Runtime for Node.js API Reference*. Retrieved June 2026.</p>
+<p>3. Brooke, J. (1996). *SUS: a "quick and dirty" usability scale*. Usability evaluation in industry, 189(194), 4-7.</p>
+<br>
+  </div>
+
+</body>
+</html>

@@ -1,36 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>LeafAI Pro | Advanced Plant Diagnostic</title>
+    <title>Plant Leaf Health Analyzer Pro</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered plant disease detection for Rice, Guava, Mango, and Tomato leaves using advanced neural networks.">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/upload.css">
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/chatbot.css">
 </head>
-
 <body>
-
-    <header class="glass" style="margin: 1rem auto; max-width: 600px; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-radius: 16px;">
-        <div class="logo" onclick="loadHome()" style="cursor: pointer; font-family: 'Outfit'; font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
-            <span style="color: var(--primary);">🌿</span> LeafAI <span style="color: var(--text-muted); font-weight: 400; font-size: 0.8rem;">PRO</span>
+    <!-- Floating Action Button -->
+    <div id="leafFAB">
+        <div id="fabMenu" class="hidden">
+            <button onclick="fabAction('upload')" id="fabUploadBtn">🔬 Start Diagnosis</button>
+            <button onclick="fabAction('live')" id="fabLiveBtn">📷 Live Scan</button>
         </div>
-        <nav id="mainNav" style="display: flex; gap: 1rem; align-items: center;">
-            <!-- Nav items will be injected by app.js -->
-        </nav>
+        <button id="leafFABBtn" onclick="toggleFAB()" aria-label="Quick actions" title="Quick Actions">🌿</button>
+    </div>
+
+    <!-- Header with navigation, language selector, theme toggle, and home button -->
+    <header class="glass" style="margin:1rem auto;max-width:900px;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;border-radius:16px;">
+        <div class="logo" onclick="loadHome()" style="cursor:pointer;font-family:'Outfit';font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:0.5rem;">
+            <span style="color:var(--primary);">🌿</span> LeafAI <span style="color:var(--text-muted);font-weight:400;font-size:0.8rem;">PRO</span>
+        </div>
+        <nav id="mainNav" style="display:flex;gap:1rem;align-items:center;"></nav>
+        <select id="langSelect" aria-label="Select language" onchange="i18n.setLang(this.value)" style="padding:6px 12px;font-size:0.9rem;border-radius:8px;border:1px solid var(--glass-border);background:var(--bg-card);color:var(--text-main);">
+            <option value="en" data-i18n="english">English</option>
+            <option value="ar" data-i18n="arabic">Arabic</option>
+        </select>
+        <button id="themeToggle" aria-label="Toggle theme"
+                style="padding:6px 12px;font-size:0.9rem;border-radius:8px;border:1px solid var(--glass-border);background:var(--bg-card);color:var(--text-main);">🌙</button>
+        <button id="homeBtn" class="glass-btn" onclick="loadHome()"
+                style="padding:6px 12px;font-size:0.9rem;border-radius:8px;border:1px solid var(--glass-border);background:var(--bg-card);color:var(--text-main);margin-inline-start:0.5rem;">
+            🏠 <span data-i18n="nav.home">Home</span>
+        </button>
     </header>
-
     <div id="app"></div>
+    <leaf-chatbot></leaf-chatbot>
 
+    <!-- Scripts -->
+    <script src="js/i18n.js"></script>
     <script src="js/components/LeafHome.js"></script>
     <script src="js/components/LeafLogin.js"></script>
     <script src="js/components/LeafRegister.js"></script>
+    <script src="js/components/LeafForgotPassword.js"></script>
     <script src="js/components/LeafUpload.js"></script>
     <script src="js/components/LeafLiveScan.js"></script>
-
+    <script src="js/components/LeafDashboard.js"></script>
+    <script src="js/components/LeafChatbot.js"></script>
     <script src="js/auth.js"></script>
-    <script src="js/app.js"></script>
     <script src="js/upload.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // FAB logic
+        let fabOpen = false;
+        let currentPage = 'leaf-home';
+
+        function toggleFAB() {
+            fabOpen = !fabOpen;
+            const menu = document.getElementById('fabMenu');
+            const btn = document.getElementById('leafFABBtn');
+            if (fabOpen) {
+                menu.classList.remove('hidden');
+                btn.textContent = '✕';
+                btn.style.background = 'linear-gradient(135deg, #f472b6, #a78bfa)';
+            } else {
+                menu.classList.add('hidden');
+                btn.textContent = '🌿';
+                btn.style.background = '';
+            }
+        }
+
+        function fabAction(type) {
+            toggleFAB(); // close menu
+            if (type === 'upload') loadUpload();
+            if (type === 'live') loadLiveScan();
+        }
+
+        function updateFAB(tagName) {
+            currentPage = tagName;
+            const fab = document.getElementById('leafFAB');
+            if (!fab) return;
+            // Hide FAB on upload page to avoid confusion
+            if (tagName === 'leaf-upload' || tagName === 'leaf-live-scan') {
+                fab.style.opacity = '0';
+                fab.style.pointerEvents = 'none';
+            } else {
+                fab.style.opacity = '1';
+                fab.style.pointerEvents = 'auto';
+            }
+            // Close menu if open
+            if (fabOpen) toggleFAB();
+        }
+
+        // Close FAB menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (fabOpen && !document.getElementById('leafFAB').contains(e.target)) {
+                toggleFAB();
+            }
+        });
+    </script>
 </body>
-
-
 </html>

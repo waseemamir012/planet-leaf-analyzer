@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Valid signup test - registers a new user with unique email and verifies authentication</description>
+   <name>Signup_Valid</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>f08877c3-a35b-4b07-96fb-68ebcd2f735d</testCaseGuid>
+</TestCaseEntity>

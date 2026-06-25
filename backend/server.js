@@ -13,6 +13,16 @@ const User = require('./models/User');
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
+const nodemailer = require('nodemailer');
+
+// --- Email Transporter (Gmail) ---
+const emailTransporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS
+    }
+});
 
 const riceModel = require('./rice_model');
 const guavaModel = require('./guava_model');
@@ -20,6 +30,10 @@ const mangoModel = require('./mango_model');
 
 const tomatoModel = require('./tomato_model');
 const treatments = require('./treatments');
+
+// Gemini AI (Reloaded)
+const { GoogleGenerativeAI } = require('@google/generative-ai');
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -69,7 +83,7 @@ app.get('/health', async (req, res) => {
 app.post('/register', async (req, res) => {
     try {
         const { username, email, password } = req.body;
-        
+
         // Check if user already exists
         let user = await User.findOne({ email });
         if (user) return res.status(400).json({ error: "User already exists" });
@@ -90,7 +104,7 @@ app.post('/login', async (req, res) => {
         const { email, password } = req.body;
         console.log(`[AUTH] Login attempt for email: ${email}`);
         const user = await User.findOne({ email });
-        
+
         if (!user) {
             console.log(`[AUTH] User not found: ${email}`);
             return res.status(400).json({ error: "Invalid credentials" });
@@ -107,6 +121,105 @@ app.post('/login', async (req, res) => {
         res.json({ token, user: { id: user._id, username: user.username, email: user.email } });
     } catch (err) {
         console.error(`[AUTH] Login error: ${err.message}`);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// POST Forgot Password
+app.post('/forgot-password', async (req, res) => {
+    try {
+        const { email } = req.body;
+        if (!email) return res.status(400).json({ error: "Email is required" });
+
+        const user = await User.findOne({ email });
+        if (!user) return res.status(404).json({ error: "User not found" });
+
+        // Generate a 6-digit verification code
+        const code = Math.floor(100000 + Math.random() * 900000).toString();
+        user.resetPasswordCode = code;
+        user.resetPasswordExpires = Date.now() + 10 * 60 * 1000; // 10 minutes
+        await user.save();
+
+        console.log(`\n==================================================`);
+        console.log(`[AUTH] RESET CODE FOR ${email}: ${code}`);
+        console.log(`==================================================\n`);
+
+        // Send real email if credentials are configured
+        const emailConfigured = process.env.EMAIL_USER &&
+            process.env.EMAIL_USER !== 'your_gmail@gmail.com' &&
+            process.env.EMAIL_PASS &&
+            process.env.EMAIL_PASS !== 'your_16_char_app_password';
+
+        if (emailConfigured) {
+            const mailOptions = {
+                from: `"🌿 LeafAI" <${process.env.EMAIL_USER}>`,
+                to: email,
+                subject: 'Planet Leaf Analyzer – Password Reset Code',
+                html: `
+                    <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; background: #0f1117; color: #e2e8f0; border-radius: 16px; overflow: hidden;">
+                        <div style="background: linear-gradient(135deg, #22c55e, #16a34a); padding: 2rem; text-align: center;">
+                            <h1 style="margin: 0; font-size: 2rem;">🌿 LeafAI</h1>
+                            <p style="margin: 0.5rem 0 0; opacity: 0.9;">Password Reset</p>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <p style="margin-top: 0;">Hello <strong>${user.username}</strong>,</p>
+                            <p>We received a request to reset your password. Use the verification code below:</p>
+                            <div style="background: #1e2530; border: 2px solid #22c55e; border-radius: 12px; padding: 1.5rem; text-align: center; margin: 1.5rem 0;">
+                                <p style="font-size: 0.85rem; color: #94a3b8; margin: 0 0 0.5rem;">Your Verification Code</p>
+                                <h2 style="font-size: 3rem; letter-spacing: 0.5rem; color: #22c55e; margin: 0; font-family: monospace;">${code}</h2>
+                                <p style="font-size: 0.8rem; color: #94a3b8; margin: 0.5rem 0 0;">⏱ Valid for 10 minutes</p>
+                            </div>
+                            <p style="font-size: 0.85rem; color: #94a3b8;">If you did not request a password reset, you can safely ignore this email.</p>
+                        </div>
+                        <div style="background: #1a2030; padding: 1rem; text-align: center; font-size: 0.8rem; color: #64748b;">
+                            © 2025 Planet Leaf Analyzer – AI-powered Plant Health
+                        </div>
+                    </div>
+                `
+            };
+
+            await emailTransporter.sendMail(mailOptions);
+            console.log(`[AUTH] Reset email sent to ${email}`);
+
+            // Don't expose the code in the response when email is working
+            res.json({ message: "Verification code sent to your email" });
+        } else {
+            // Dev mode: return the code in response for easy testing
+            console.log(`[AUTH] Email not configured – returning code in response (dev mode)`);
+            res.json({ message: "Verification code sent", code });
+        }
+    } catch (err) {
+        console.error(`[AUTH] Forgot password error: ${err.message}`);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// POST Reset Password
+app.post('/reset-password', async (req, res) => {
+    try {
+        const { email, code, newPassword } = req.body;
+        if (!email || !code || !newPassword) {
+            return res.status(400).json({ error: "Email, code, and new password are required" });
+        }
+
+        const user = await User.findOne({
+            email,
+            resetPasswordCode: code,
+            resetPasswordExpires: { $gt: Date.now() }
+        });
+
+        if (!user) {
+            return res.status(400).json({ error: "Invalid or expired verification code" });
+        }
+
+        // Update password (pre-save hook will hash it)
+        user.password = newPassword;
+        user.resetPasswordCode = undefined;
+        user.resetPasswordExpires = undefined;
+        await user.save();
+
+        res.json({ message: "Password updated successfully" });
+    } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
@@ -178,9 +291,9 @@ app.post('/analyze', upload.single('image'), async (req, res) => {
 
         // Preprocess image using sharp
         const resizedImage = await sharp(buffer)
-            .resize(224, 224, { 
+            .resize(224, 224, {
                 fit: 'fill',
-                kernel: 'lanczos3' 
+                kernel: 'lanczos3'
             })
             .removeAlpha()
             .raw()
@@ -200,7 +313,7 @@ app.post('/analyze', upload.single('image'), async (req, res) => {
             // Basic color heuristic
             if (g > r && g > b) greenPixels++;
             if (r > g && r > b && g < 150) brownPixels++;
-            
+
             // Orange/Rust detection (Specific rusty orange: High R, Medium G, Low B)
             if (r > 160 && g > 80 && g < 150 && b < 100 && r > (g + 30)) orangeRustPixels++;
 
@@ -279,6 +392,85 @@ app.post('/analyze', upload.single('image'), async (req, res) => {
     } catch (error) {
         console.error(`Error during analysis: ${error.message}`);
         res.status(500).json({ error: error.message });
+    }
+});
+
+// ── POST /chat — Plant Doctor Chatbot ─────────────────────────────────────
+app.post('/chat', async (req, res) => {
+    const { message, history } = req.body;
+    if (!message) return res.status(400).json({ error: 'No message provided' });
+
+    // Build plant knowledge context from treatments database
+    const plantKnowledge = Object.entries(treatments).map(([name, data]) =>
+        `- ${name}: ${data.description} Actions: ${data.actions.join(', ')}`
+    ).join('\n');
+
+    const systemPrompt = `You are "Plant Doctor", a friendly and expert AI assistant specialized in plant health, agriculture, and botany. You are embedded in the "Planet Leaf Analyzer" app which detects diseases in Rice, Guava, Mango, Tomato, and Citrus leaves.
+
+Your plant disease knowledge base:
+${plantKnowledge}
+
+Guidelines:
+- Answer ONLY questions related to plants, agriculture, gardening, diseases, treatments, nutrition, or botany.
+- If asked something unrelated to plants or agriculture, politely redirect the conversation back to plant topics.
+- Be friendly, concise, and actionable. Use emojis sparingly for a friendly touch.
+- If a user describes symptoms, suggest possible diseases and recommend they use the app to scan the leaf.
+- Respond in the same language the user writes in (Arabic or English).
+- Keep answers under 200 words unless the topic requires more detail.`;
+
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    let replyText = null;
+    let lastError = null;
+
+    for (const modelName of modelsToTry) {
+        try {
+            console.log(`[CHAT] Attempting chat generation with model: ${modelName}`);
+            const model = genAI.getGenerativeModel({
+                model: modelName,
+                systemInstruction: systemPrompt,
+            });
+
+            // Build chat history for context
+            let chatHistory = (history || []).map(msg => ({
+                role: msg.role === 'bot' ? 'model' : 'user',
+                parts: [{ text: msg.text }]
+            }));
+
+            // 1. Remove the user's current message from the end of history if it was included
+            if (chatHistory.length > 0 && 
+                chatHistory[chatHistory.length - 1].role === 'user' && 
+                chatHistory[chatHistory.length - 1].parts[0].text === message) {
+                chatHistory.pop();
+            }
+
+            // 2. Gemini API requires history to start with a 'user' message.
+            // Remove any leading 'model' messages (e.g. welcome message or sliced-off message).
+            const firstUserIdx = chatHistory.findIndex(msg => msg.role === 'user');
+            if (firstUserIdx !== -1) {
+                chatHistory = chatHistory.slice(firstUserIdx);
+            } else {
+                chatHistory = [];
+            }
+
+            const chat = model.startChat({ history: chatHistory });
+            const result = await chat.sendMessage(message);
+            replyText = result.response.text();
+
+            if (replyText) {
+                console.log(`[CHAT] Success with model: ${modelName}`);
+                break;
+            }
+        } catch (err) {
+            console.error(`[CHAT ERROR] Model ${modelName} failed:`, err.message);
+            lastError = err;
+        }
+    }
+
+    if (replyText) {
+        res.json({ reply: replyText });
+    } else {
+        console.error('[CHAT ERROR] All models failed. Last error:', lastError ? lastError.message : 'Unknown');
+        res.status(500).json({ error: 'Chat service unavailable. Please try again later.' });
     }
 });
 

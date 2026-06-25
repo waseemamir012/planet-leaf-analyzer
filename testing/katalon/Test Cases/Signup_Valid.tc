@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Verify successful user registration using valid credentials</description>
+   <name>Signup_Valid</name>
+   <tag></tag>
+   <comment></comment>
+   <testCaseGuid>c27b0b69-81a2-4a0b-bfef-e8c17bca1726</testCaseGuid>
+</TestCaseEntity>

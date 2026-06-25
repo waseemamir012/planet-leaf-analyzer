@@ -12,6 +12,22 @@
     --glass-border: rgba(255, 255, 255, 0.1);
     --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --body-bg-start: #1e293b;
+    --body-bg-mid: #0f172a;
+    --body-bg-end: #020617;
+}
+
+/* Light Mode Overrides */
+body.light-mode {
+    --bg-dark: #f0fdf4;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.12);
+    --body-bg-start: #dcfce7;
+    --body-bg-mid: #f0fdf4;
+    --body-bg-end: #ecfdf5;
 }
 
 * {
@@ -21,11 +37,12 @@
 }
 
 body {
-    background: radial-gradient(circle at top right, #1e293b, #0f172a, #020617);
+    background: radial-gradient(circle at top right, var(--body-bg-start), var(--body-bg-mid), var(--body-bg-end));
     min-height: 100vh;
     font-family: 'Inter', sans-serif;
     color: var(--text-main);
     overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
 }
 
 h1, h2, h3 {
@@ -82,12 +99,178 @@ button.secondary:hover {
     background: rgba(255, 255, 255, 0.1);
 }
 
-/* Animations */
+/* ── z-index layering ─────────────────────────────────────────── */
+#particleCanvas { z-index: 0; }
+#app { position: relative; z-index: 1; }
+header { position: relative; z-index: 2; }
+
+/* ── Animations ───────────────────────────────────────────────── */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUpIn {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDownOut {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-20px); }
+}
+@keyframes floatLeaf {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50%       { transform: translateY(-18px) rotate(2deg); }
+}
+@keyframes counterPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+@keyframes leafShake {
+    10%, 90%  { transform: translateX(-3px); }
+    20%, 80%  { transform: translateX(5px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60%  { transform: translateX(6px); }
+}
+@keyframes redPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+    70%  { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+@keyframes greenPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+    70%  { box-shadow: 0 0 0 14px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+@keyframes scanLine {
+    0%   { top: 0%; opacity: 1; }
+    95%  { top: 100%; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+@keyframes fabBounce {
+    0%   { transform: scale(0) rotate(-180deg); opacity: 0; }
+    60%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+    80%  { transform: scale(0.95) rotate(-3deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes fabMenuIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
+    50%       { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
 }
 
-.fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
+.fade-in    { animation: fadeIn 0.5s ease-out forwards; }
+.slide-up   { animation: slideUpIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.slide-down { animation: slideDownOut 0.25s ease-in forwards; }
+
+/* ── Laser Scanner Overlay ────────────────────────────────────── */
+.scan-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+    background: rgba(0,0,0,0.08);
+}
+.scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #4ade80, #2dd4bf, #4ade80, transparent);
+    box-shadow: 0 0 14px 4px rgba(74, 222, 128, 0.7), 0 0 30px 8px rgba(74,222,128,0.3);
+    animation: scanLine 1.6s ease-in-out infinite;
+    top: 0;
+}
+.scan-corners { position: absolute; inset: 0; }
+.corner {
+    position: absolute;
+    width: 18px; height: 18px;
+    border-color: #4ade80;
+    border-style: solid;
+    opacity: 0.9;
+}
+.corner.tl { top: 6px; left: 6px;  border-width: 2px 0 0 2px; border-radius: 3px 0 0 0; }
+.corner.tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; border-radius: 0 3px 0 0; }
+.corner.bl { bottom: 6px; left: 6px;  border-width: 0 0 2px 2px; border-radius: 0 0 0 3px; }
+.corner.br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; border-radius: 0 0 3px 0; }
+.scan-label {
+    position: absolute;
+    bottom: 8px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #4ade80;
+    background: rgba(0,0,0,0.5);
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* ── Floating Action Button ───────────────────────────────────── */
+#leafFAB {
+    position: fixed;
+    bottom: 2rem;
+    right: 1.5rem;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+}
+#leafFABBtn {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4ade80, #2dd4bf);
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 24px rgba(74, 222, 128, 0.45);
+    display: flex; align-items: center; justify-content: center;
+    animation: fabBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #064e3b;
+}
+#leafFABBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(74, 222, 128, 0.6);
+}
+#fabMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+#fabMenu.hidden { display: none; }
+#fabMenu button {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    animation: fabMenuIn 0.25s ease forwards;
+    white-space: nowrap;
+}
+#fabMenu button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateX(-3px);
+}
+
+/* ── Hero leaf image float ────────────────────────────────────── */
+.hero-leaf-img {
+    animation: floatLeaf 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(74, 222, 128, 0.4));
+}
+
+/* ── Stat counter pop ─────────────────────────────────────────── */
+.stat-card.popped h3 {
+    animation: counterPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
